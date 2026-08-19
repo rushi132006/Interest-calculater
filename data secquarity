@@ -1,0 +1,30 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+# Sample dataset
+data = {
+    'packet_size': [500, 2000, 300, 2500, 100],
+    'protocol': [1, 2, 1, 2, 1],  # 1=TCP, 2=UDP
+    'status': [0, 1, 0, 1, 0]  # 0=Normal, 1=Attack
+}
+
+df = pd.DataFrame(data)
+
+X = df[['packet_size', 'protocol']]
+y = df['status']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Train model
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+# Predict
+prediction = model.predict([[1800, 2]])
+
+if prediction[0] == 1:
+    print("⚠ Threat Detected!")
+else:
+    print("✅ Normal Traffic")

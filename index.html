@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interest Calculator (Months)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>💰 Interest Calculator</h2>
+
+    <select id="mode">
+      <option value="simple">Simple Interest</option>
+      <option value="compound">Compound Interest</option>
+    </select>
+
+    <select id="currency">
+      <option value="₹">₹ INR</option>
+      <option value="$">$ USD</option>
+      <option value="€">€ EUR</option>
+    </select>
+
+    <input type="number" id="principal" placeholder="Principal">
+    <input type="number" id="rate" placeholder="Rate (%)">
+    <input type="number" id="months" placeholder="Time (Months)">
+
+    <button onclick="calculate(true)">Calculate</button>
+
+    <div class="progress-bar">
+      <div id="progress"></div>
+    </div>
+
+    <div id="result">
+      <p>Interest: <span id="interest">0</span></p>
+      <p>Total: <span id="total">0</span></p>
+      <p>Monthly Interest: <span id="monthly">0</span></p>
+      <p id="error"></p>
+    </div>
+
+    <div class="extra-buttons">
+      <button onclick="copyResult()">📋 Copy</button>
+      <button onclick="download()">📥 Download</button>
+    </div>
+
+    <button onclick="toggleTheme()">🌙 Theme</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
